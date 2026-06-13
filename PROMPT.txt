@@ -1,0 +1,37 @@
+我们客服组人比较多，每天排班这事特别烦，组长经常要花一两个小时搞排班表，excel 来回发来发去还经常冲突，想搞个内部的小系统专门管排班。目标用户就是客服组长和客服同学，先把核心的几个场景跑通。
+
+FastAPI 写，数据都放内存里，启动的时候从 ./data/seed.json 加载一些初始数据（10 个客服、3 个组、若干个示例班次），重启丢数据能接受，先跑起来再说。后期要换数据库再说，目前不要。
+
+核心实体就俩，Agent（客服）和 Shift（班次）。Agent 有 id、name、email、skills（数组，技能标签比如"英文"、"退款"、"VIP"、"投诉处理"）、hire_date、current_load（当前手头工单数）、active（bool 表示在职还是离职）。Shift 有 id、agent_id、start_time、end_time、type（早班/中班/晚班/通宵）、status（scheduled/confirmed/swapped/completed）、notes、required_skills（创建时指定需要哪些技能）。
+
+排班接口 POST /api/shifts 的时候要做几个校验。一个客服同一个时间区间不能排两个班，给个 409 冲突错误（错误信息里要说出冲突的是哪个已有班次的 id 和时间）。技能匹配，创建一个排班的时候可以指定 required_skills，系统会校验这个客服的 skills 是不是都覆盖到了，没覆盖就 422 报错列出缺哪些技能。班次时长校验，一个班次最少 4 小时最多 12 小时，不符合就拒。班次开始时间必须是整点或者半点，不能是 9:23 这种奇怪时间。
+
+自动分配工单是个高频场景。POST /api/tickets/auto-assign 来一个新工单，工单带 required_skills 和 priority（high/normal/low），系统要从当前在班（on-shift）的客服里挑，挑的规则是：技能必须覆盖 required_skills，然后在覆盖的客服里按 current_load 升序挑，load 一样就看工龄降序（hire_date 早的优先）。如果当前没人覆盖得了技能，把工单扔回 pending 队列，等有人上班再说。分配成功后这个工单 status 变成 assigned，分配时间记下来。
+
+手动调班要有。POST /api/shifts/{id}/swap 把当前班转给另一个客服，target_agent_id 是要接班的，必须校验目标客服那段时间没班、目标客服有相应技能。两个客服都点过 confirm 才算 swap 完成（POST /api/shifts/{id}/swap/confirm 传 user_id 表示该用户已确认），这个中间状态可以查 GET /api/shifts/{id} 看到 status 是 swapping。原始客服和目标客服都确认了之后状态变成 swapped，记录 swapped_at 时间戳。调班发起人（原始客服或者组长）单独存一个字段。
+
+周视图和月视图要支持查询，GET /api/schedule/weekly?week=2026-W23 这种返回这一周所有班次（week 用 ISO 周编号），月视图 GET /api/schedule/monthly?year=2026&month=6 返回整个月。每天的班次按 start_time 升序。班次交接班这个东西用一个 GET /api/shifts/handover?date=2026-06-09 看当天的班次交接信息，比如谁接谁的班、中间空档多少分钟、哪些班次有冲突风险（前一班结束时间超过下一班开始时间）。
+
+工单那边也得有，POST /api/tickets 创建一个（不自动分配，手动分配模式），GET /api/tickets?status=pending 看队列，PATCH /api/tickets/{id}/status 改状态。工单 close 的时候 current_load -1。
+
+组管理。POST /api/groups 创建组（name + description），POST /api/agents 注册客服（带 group_ids 数组表示属于哪些组），GET /api/groups/{id}/agents 列出组下所有客服，GET /api/groups/{id}/stats 看组下今日工单数、平均处理时长、技能覆盖率。
+
+启动后默认监听 8000 端口，uvicorn 启动，所有接口在 /docs 能看到 swagger。请求体和响应体都走 pydantic model 校验。
+
+工单的完整生命周期。工单有这几个状态：pending（待分配）、assigned（已分配给客服）、in_progress（客服开始处理）、resolved（客服标记完成）、closed（组长确认关闭）、reopened（客户投诉重新打开）。状态转换要走 PATCH /api/tickets/{id}/status 传目标 status，服务端校验转换的合法性（比如 pending 不能直接跳到 closed 必须经过 assigned 和 resolved）。每次状态转换记录在 ticket 的 history 数组里，存时间戳和操作人（X-User-Id header）。
+
+工单创建的时候还可以带 metadata 字段（key-value），比如 {"channel": "电话", "product": "信用卡"}，方便后续做分析。
+
+工单分配详情。每次自动分配成功要记录 assigned_at 和 previous_attempts（之前尝试分配失败的次数），分配详情接口 GET /api/tickets/{id}/assignment 看分配历史。如果一个工单在 pending 队列里超过 30 分钟还没分出去，发一个 warning 日志"工单 X 等待分配超过 30 分钟"，运营要警觉。
+
+班次冲突检测接口。GET /api/shifts/conflicts 列出当前所有冲突的班次（同一个人时间重叠的），方便组长审计。GET /api/agents/{id}/schedule?start=2026-06-01&end=2026-06-30 看一个客服整个月的排班。
+
+客服工作量统计。GET /api/agents/{id}/workload 返回当前在手工单数、过去 7 天处理的工单数、平均处理时长（分钟）、技能利用率（用过的技能占所有技能的比例）。组长会经常看这个判断谁工作饱和。
+
+操作日志这个事也要做。所有写操作（创建/修改/删除 排班、工单、客服）都记录一条 audit log，包含操作人、操作时间、操作类型、目标资源、变更前后对比。GET /api/audit-logs 支持按操作人、时间段、资源类型过滤。
+
+配置接口。GET /api/config 返回当前系统配置（离线判定阈值、自动分配策略参数、班次规则），POST /api/config 管理员可以动态改。
+
+代码组织建议。app/main.py 是入口，app/routers/ 放各模块的 router（shifts.py、tickets.py、agents.py、groups.py、schedule.py、audit.py），app/models/ 放 pydantic model，app/services/ 放业务逻辑（分配引擎、冲突检测、统计），app/data/ 放 seed.json，app/core/ 放配置和工具。
+
+启动时如果 ./data/seed.json 不存在就用代码里的硬编码默认数据创建一个。监听 0.0.0.0 让别的同事也能访问。CORS 配置成允许所有方便前端开发联调（生产再收紧）。

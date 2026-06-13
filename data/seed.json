@@ -1,0 +1,678 @@
+{
+  "groups": [
+    {
+      "id": "g001",
+      "name": "客服一组",
+      "description": "负责常规在线和电话咨询",
+      "created_at": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "id": "g002",
+      "name": "客服二组",
+      "description": "负责退款和投诉处理",
+      "created_at": "2026-01-01T00:00:00+00:00"
+    },
+    {
+      "id": "g003",
+      "name": "VIP组",
+      "description": "专责VIP客户服务",
+      "created_at": "2026-01-01T00:00:00+00:00"
+    }
+  ],
+  "agents": [
+    {
+      "id": "a001",
+      "name": "张伟",
+      "email": "agent001@example.com",
+      "skills": [
+        "英文",
+        "在线"
+      ],
+      "hire_date": "2022-12-18",
+      "current_load": 2,
+      "active": true,
+      "group_ids": [
+        "g001",
+        "g002"
+      ]
+    },
+    {
+      "id": "a002",
+      "name": "李娜",
+      "email": "agent002@example.com",
+      "skills": [
+        "退款",
+        "电话"
+      ],
+      "hire_date": "2022-02-18",
+      "current_load": 2,
+      "active": true,
+      "group_ids": [
+        "g002"
+      ]
+    },
+    {
+      "id": "a003",
+      "name": "王芳",
+      "email": "agent003@example.com",
+      "skills": [
+        "VIP",
+        "投诉处理",
+        "在线"
+      ],
+      "hire_date": "2023-04-21",
+      "current_load": 3,
+      "active": true,
+      "group_ids": [
+        "g003"
+      ]
+    },
+    {
+      "id": "a004",
+      "name": "刘强",
+      "email": "agent004@example.com",
+      "skills": [
+        "投诉处理",
+        "电话",
+        "英文"
+      ],
+      "hire_date": "2023-07-22",
+      "current_load": 3,
+      "active": true,
+      "group_ids": [
+        "g001"
+      ]
+    },
+    {
+      "id": "a005",
+      "name": "陈静",
+      "email": "agent005@example.com",
+      "skills": [
+        "在线",
+        "退款"
+      ],
+      "hire_date": "2024-01-25",
+      "current_load": 2,
+      "active": true,
+      "group_ids": [
+        "g002",
+        "g003"
+      ]
+    },
+    {
+      "id": "a006",
+      "name": "杨磊",
+      "email": "agent006@example.com",
+      "skills": [
+        "电话",
+        "VIP",
+        "英文"
+      ],
+      "hire_date": "2024-07-20",
+      "current_load": 2,
+      "active": true,
+      "group_ids": [
+        "g003"
+      ]
+    },
+    {
+      "id": "a007",
+      "name": "赵敏",
+      "email": "agent007@example.com",
+      "skills": [
+        "在线",
+        "VIP",
+        "退款"
+      ],
+      "hire_date": "2024-10-21",
+      "current_load": 0,
+      "active": true,
+      "group_ids": [
+        "g001"
+      ]
+    },
+    {
+      "id": "a008",
+      "name": "黄鹏",
+      "email": "agent008@example.com",
+      "skills": [
+        "英文",
+        "投诉处理"
+      ],
+      "hire_date": "2025-12-18",
+      "current_load": 3,
+      "active": true,
+      "group_ids": [
+        "g002"
+      ]
+    },
+    {
+      "id": "a009",
+      "name": "周婷",
+      "email": "agent009@example.com",
+      "skills": [
+        "电话",
+        "在线",
+        "投诉处理"
+      ],
+      "hire_date": "2025-03-08",
+      "current_load": 1,
+      "active": true,
+      "group_ids": [
+        "g003",
+        "g001"
+      ]
+    },
+    {
+      "id": "a010",
+      "name": "吴昊",
+      "email": "agent010@example.com",
+      "skills": [
+        "VIP",
+        "英文",
+        "退款",
+        "电话"
+      ],
+      "hire_date": "2026-01-26",
+      "current_load": 3,
+      "active": true,
+      "group_ids": [
+        "g001"
+      ]
+    }
+  ],
+  "shifts": [
+    {
+      "id": "s0001",
+      "agent_id": "a001",
+      "start_time": "2026-06-01T08:00:00+00:00",
+      "end_time": "2026-06-01T16:00:00+00:00",
+      "type": "morning",
+      "status": "completed",
+      "notes": null,
+      "required_skills": [
+        "电话"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0002",
+      "agent_id": "a002",
+      "start_time": "2026-06-02T14:00:00+00:00",
+      "end_time": "2026-06-02T22:00:00+00:00",
+      "type": "afternoon",
+      "status": "completed",
+      "notes": null,
+      "required_skills": [
+        "在线",
+        "VIP"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0003",
+      "agent_id": "a003",
+      "start_time": "2026-06-03T18:00:00+00:00",
+      "end_time": "2026-06-04T02:00:00+00:00",
+      "type": "evening",
+      "status": "completed",
+      "notes": null,
+      "required_skills": [
+        "投诉处理",
+        "电话",
+        "退款"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0004",
+      "agent_id": "a004",
+      "start_time": "2026-06-04T22:00:00+00:00",
+      "end_time": "2026-06-05T06:00:00+00:00",
+      "type": "overnight",
+      "status": "completed",
+      "notes": null,
+      "required_skills": [
+        "VIP",
+        "在线",
+        "英文"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0005",
+      "agent_id": "a005",
+      "start_time": "2026-06-05T08:00:00+00:00",
+      "end_time": "2026-06-05T16:00:00+00:00",
+      "type": "morning",
+      "status": "confirmed",
+      "notes": null,
+      "required_skills": [
+        "英文",
+        "投诉处理",
+        "在线"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0006",
+      "agent_id": "a006",
+      "start_time": "2026-06-06T14:00:00+00:00",
+      "end_time": "2026-06-06T22:00:00+00:00",
+      "type": "afternoon",
+      "status": "confirmed",
+      "notes": null,
+      "required_skills": [
+        "投诉处理",
+        "电话"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0007",
+      "agent_id": "a007",
+      "start_time": "2026-06-07T18:00:00+00:00",
+      "end_time": "2026-06-08T02:00:00+00:00",
+      "type": "evening",
+      "status": "confirmed",
+      "notes": null,
+      "required_skills": [
+        "退款"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0008",
+      "agent_id": "a008",
+      "start_time": "2026-06-08T22:00:00+00:00",
+      "end_time": "2026-06-09T06:00:00+00:00",
+      "type": "overnight",
+      "status": "confirmed",
+      "notes": null,
+      "required_skills": [
+        "退款",
+        "电话",
+        "英文"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0009",
+      "agent_id": "a009",
+      "start_time": "2026-06-09T08:00:00+00:00",
+      "end_time": "2026-06-09T16:00:00+00:00",
+      "type": "morning",
+      "status": "confirmed",
+      "notes": null,
+      "required_skills": [
+        "电话",
+        "在线",
+        "VIP"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0010",
+      "agent_id": "a010",
+      "start_time": "2026-06-10T14:00:00+00:00",
+      "end_time": "2026-06-10T22:00:00+00:00",
+      "type": "afternoon",
+      "status": "scheduled",
+      "notes": null,
+      "required_skills": [
+        "退款",
+        "电话",
+        "投诉处理"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0011",
+      "agent_id": "a001",
+      "start_time": "2026-06-11T18:00:00+00:00",
+      "end_time": "2026-06-12T02:00:00+00:00",
+      "type": "evening",
+      "status": "confirmed",
+      "notes": null,
+      "required_skills": [
+        "投诉处理",
+        "退款"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0012",
+      "agent_id": "a002",
+      "start_time": "2026-06-12T22:00:00+00:00",
+      "end_time": "2026-06-13T06:00:00+00:00",
+      "type": "overnight",
+      "status": "completed",
+      "notes": null,
+      "required_skills": [
+        "投诉处理",
+        "英文"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0013",
+      "agent_id": "a003",
+      "start_time": "2026-06-13T08:00:00+00:00",
+      "end_time": "2026-06-13T16:00:00+00:00",
+      "type": "morning",
+      "status": "scheduled",
+      "notes": null,
+      "required_skills": [
+        "退款"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0014",
+      "agent_id": "a004",
+      "start_time": "2026-06-14T14:00:00+00:00",
+      "end_time": "2026-06-14T22:00:00+00:00",
+      "type": "afternoon",
+      "status": "confirmed",
+      "notes": null,
+      "required_skills": [
+        "VIP",
+        "电话"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    },
+    {
+      "id": "s0015",
+      "agent_id": "a005",
+      "start_time": "2026-06-15T18:00:00+00:00",
+      "end_time": "2026-06-16T02:00:00+00:00",
+      "type": "evening",
+      "status": "completed",
+      "notes": null,
+      "required_skills": [
+        "在线",
+        "VIP",
+        "英文"
+      ],
+      "swap_info": null,
+      "swapped_at": null,
+      "created_by": "system"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "t0001",
+      "title": "无法登录账户请求帮助",
+      "description": "用户尝试多次登录均失败，忘记密码找回邮件未收到",
+      "required_skills": [
+        "在线"
+      ],
+      "priority": "normal",
+      "status": "pending",
+      "agent_id": null,
+      "metadata": {
+        "channel": "web",
+        "customer_id": "c1000"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-10T01:50:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-10T01:50:00+00:00",
+      "assigned_at": null,
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    },
+    {
+      "id": "t0002",
+      "title": "订单退款申请加急处理",
+      "description": "用户已提交退款申请3天，仍未处理，请加急",
+      "required_skills": [
+        "退款"
+      ],
+      "priority": "high",
+      "status": "pending",
+      "agent_id": null,
+      "metadata": {
+        "channel": "app",
+        "customer_id": "c1001"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-11T05:29:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-11T05:29:00+00:00",
+      "assigned_at": null,
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    },
+    {
+      "id": "t0003",
+      "title": "VIP会员权益咨询",
+      "description": "VIP会员咨询专属折扣和生日礼品事宜",
+      "required_skills": [
+        "英文",
+        "退款",
+        "在线"
+      ],
+      "priority": "low",
+      "status": "pending",
+      "agent_id": null,
+      "metadata": {
+        "channel": "web",
+        "customer_id": "c1002"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-10T20:24:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-10T20:24:00+00:00",
+      "assigned_at": null,
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    },
+    {
+      "id": "t0004",
+      "title": "投诉客服态度问题",
+      "description": "用户投诉某客服态度恶劣，要求道歉并补偿",
+      "required_skills": [
+        "VIP",
+        "英文"
+      ],
+      "priority": "high",
+      "status": "pending",
+      "agent_id": null,
+      "metadata": {
+        "channel": "phone",
+        "customer_id": "c1003"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-11T18:01:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-11T18:01:00+00:00",
+      "assigned_at": null,
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    },
+    {
+      "id": "t0005",
+      "title": "英文订单查询",
+      "description": "海外客户需要英文服务，查询国际订单状态",
+      "required_skills": [
+        "在线"
+      ],
+      "priority": "normal",
+      "status": "assigned",
+      "agent_id": "a005",
+      "metadata": {
+        "channel": "web",
+        "customer_id": "c1004"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-10T00:58:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-10T00:58:00+00:00",
+      "assigned_at": "2026-06-10T01:18:00+00:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    },
+    {
+      "id": "t0006",
+      "title": "电话回访请求",
+      "description": "用户希望通过电话沟通订单详情",
+      "required_skills": [
+        "VIP",
+        "退款",
+        "投诉处理"
+      ],
+      "priority": "low",
+      "status": "assigned",
+      "agent_id": "a006",
+      "metadata": {
+        "channel": "app",
+        "customer_id": "c1005"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-11T13:46:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-11T13:46:00+00:00",
+      "assigned_at": "2026-06-11T14:14:00+00:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    },
+    {
+      "id": "t0007",
+      "title": "在线支付失败问题",
+      "description": "在线支付时多次报错，金额已扣但订单未生成",
+      "required_skills": [
+        "退款"
+      ],
+      "priority": "high",
+      "status": "assigned",
+      "agent_id": "a007",
+      "metadata": {
+        "channel": "app",
+        "customer_id": "c1006"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-10T13:09:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-10T13:09:00+00:00",
+      "assigned_at": "2026-06-10T13:57:00+00:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    },
+    {
+      "id": "t0008",
+      "title": "投诉物流配送延迟",
+      "description": "订单超过预计配送时间5天仍未送达，要求赔偿",
+      "required_skills": [
+        "VIP",
+        "退款"
+      ],
+      "priority": "high",
+      "status": "assigned",
+      "agent_id": "a008",
+      "metadata": {
+        "channel": "phone",
+        "customer_id": "c1007"
+      },
+      "history": [
+        {
+          "timestamp": "2026-06-11T03:13:00+00:00",
+          "action": "create",
+          "user_id": null,
+          "details": {
+            "source": "seed"
+          }
+        }
+      ],
+      "created_at": "2026-06-11T03:13:00+00:00",
+      "assigned_at": "2026-06-11T03:26:00+00:00",
+      "resolved_at": null,
+      "closed_at": null,
+      "previous_attempts": 0
+    }
+  ]
+}
