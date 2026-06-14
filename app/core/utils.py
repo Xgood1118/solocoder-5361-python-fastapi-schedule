@@ -22,7 +22,22 @@ def parse_date(date_str: str) -> date:
 def parse_datetime(dt_str: str) -> datetime:
     if dt_str.endswith("Z"):
         dt_str = dt_str.replace("Z", "+00:00")
-    return datetime.fromisoformat(dt_str)
+    try:
+        dt = datetime.fromisoformat(dt_str)
+    except ValueError:
+        try:
+            dt = datetime.strptime(dt_str, "%Y-%m-%d")
+            dt = dt.replace(tzinfo=timezone.utc)
+        except ValueError:
+            try:
+                dt = datetime.strptime(dt_str, "%Y-%m-%dT%H:%M:%S")
+                dt = dt.replace(tzinfo=timezone.utc)
+            except ValueError:
+                dt = datetime.strptime(dt_str, "%Y-%m-%dT%H:%M")
+                dt = dt.replace(tzinfo=timezone.utc)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
 
 
 def to_iso_format(dt: datetime) -> str:

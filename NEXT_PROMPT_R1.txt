@@ -1,6 +1,7 @@
-客服排班试了 5 处都有问题：
+有几个问题：
 1) auto-assign 永远 success=False，无客服可分。
 2) PATCH 状态卡机：pending 时 PATCH status=assigned 直接 400。
 3) audit-logs 时间过滤无时区直接 500。
 4) auto-assign 强依赖 description 必填。
-5) 30 分钟 pending warning 日志从未触发。检查修复一下。
+5) 30 分钟 pending warning 日志从未触发。
+检查修复一下。

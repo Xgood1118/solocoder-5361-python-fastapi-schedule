@@ -24,7 +24,7 @@ class AssignmentRecord(BaseModel):
 
 class TicketBase(BaseModel):
     title: str = Field(..., description="工单标题")
-    description: str = Field(..., description="工单描述")
+    description: Optional[str] = Field(default=None, description="工单描述")
     required_skills: List[str] = Field(default_factory=list, description="需要的技能")
     priority: str = Field(default="normal", description="优先级：high/normal/low")
     metadata: Dict[str, Any] = Field(default_factory=dict, description="自定义元数据")
@@ -37,6 +37,7 @@ class TicketCreate(TicketBase):
 class TicketStatusUpdate(BaseModel):
     status: str = Field(..., description="目标状态")
     note: Optional[str] = Field(default=None, description="状态变更备注")
+    agent_id: Optional[str] = Field(default=None, description="分配的客服ID（status=assigned 时使用）")
 
 
 class TicketUpdate(BaseModel):

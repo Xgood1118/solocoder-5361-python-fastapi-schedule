@@ -60,10 +60,15 @@ def auto_assign_ticket(ticket_data: Dict[str, Any], user_id: Optional[str] = Non
     ticket_data["previous_attempts"] = ticket_data.get("previous_attempts", 0) + 1
 
     if not eligible:
-        created_at = parse_datetime(ticket_data["created_at"])
-        waiting = (now_utc() - created_at).total_seconds() / 60
-        if waiting >= system_config.pending_ticket_warning_minutes:
-            logger.warning(f"工单 {ticket_id} 等待分配超过 {system_config.pending_ticket_warning_minutes} 分钟")
+        try:
+            created_at_str = ticket_data.get("created_at")
+            if created_at_str:
+                created_at = parse_datetime(created_at_str)
+                waiting = (now_utc() - created_at).total_seconds() / 60
+                if waiting >= system_config.pending_ticket_warning_minutes:
+                    logger.warning(f"工单 {ticket_id} 等待分配超过 {system_config.pending_ticket_warning_minutes} 分钟 (已等待 {int(waiting)} 分钟)")
+        except Exception as e:
+            logger.warning(f"检查工单 {ticket_id} 等待时间失败: {e}")
 
         ticket_data["status"] = "pending"
         ticket_data["agent_id"] = None
@@ -156,10 +161,24 @@ def auto_assign_ticket(ticket_data: Dict[str, Any], user_id: Optional[str] = Non
 def retry_pending_tickets(user_id: Optional[str] = None) -> Dict[str, Any]:
     assigned_count = 0
     still_pending = []
+    now = now_utc()
 
     for ticket in list(db.tickets.values()):
         if ticket.get("status") != "pending":
             continue
+
+        try:
+            created_at_str = ticket.get("created_at")
+            if created_at_str:
+                created_at = parse_datetime(created_at_str)
+                waiting = (now - created_at).total_seconds() / 60
+                if waiting >= system_config.pending_ticket_warning_minutes:
+                    logger.warning(
+                        f"工单 {ticket['id']} 等待分配超过 {system_config.pending_ticket_warning_minutes} 分钟 "
+                        f"(已等待 {int(waiting)} 分钟，优先级: {ticket.get('priority', 'normal')})"
+                    )
+        except Exception as e:
+            logger.warning(f"检查工单 {ticket.get('id')} 等待时间失败: {e}")
 
         result = auto_assign_ticket(ticket, user_id=user_id)
         if result["success"]:

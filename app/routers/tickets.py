@@ -3,7 +3,7 @@ from typing import Optional
 
 from app.core.database import db
 from app.core.utils import now_utc, to_iso_format, parse_datetime, make_audit_log, is_valid_ticket_transition, TICKET_STATUS_TRANSITIONS
-from app.services.assignment_service import auto_assign_ticket, manual_assign_ticket
+from app.services.assignment_service import auto_assign_ticket, manual_assign_ticket, retry_pending_tickets
 from app.services.stats_service import get_tickets_by_status, get_pending_overdue
 from app.core.config import system_config
 from app.models.ticket import TicketCreate, TicketUpdate, TicketStatusUpdate, Ticket, TicketAssignmentDetail, TICKET_STATUSES, TICKET_PRIORITIES
@@ -163,6 +163,14 @@ def auto_assign_new_ticket(
     return result
 
 
+@router.post("/auto-assign/retry", summary="重试分配所有 pending 工单")
+def retry_all_pending_tickets(
+    x_user_id: Optional[str] = Header(default=None, alias="X-User-Id")
+):
+    result = retry_pending_tickets(user_id=x_user_id)
+    return result
+
+
 @router.patch("/{ticket_id}/status")
 def update_ticket_status(
     ticket_id: str,
@@ -192,11 +200,16 @@ def update_ticket_status(
     current_agent_id = ticket.get("agent_id")
 
     if target_status == "assigned":
-        if not current_agent_id or current_agent_id not in db.agents:
+        new_agent_id = body.agent_id if body.agent_id else current_agent_id
+        if not new_agent_id or new_agent_id not in db.agents:
             raise HTTPException(status_code=400, detail="工单未指定客服，无法设置为 assigned 状态")
+        
         if current_status != "assigned":
-            db.agents[current_agent_id]["current_load"] = db.agents[current_agent_id].get("current_load", 0) + 1
-        ticket["assigned_at"] = to_iso_format(now_utc())
+            if current_agent_id and current_agent_id in db.agents and current_agent_id != new_agent_id:
+                db.agents[current_agent_id]["current_load"] = max(0, db.agents[current_agent_id].get("current_load", 0) - 1)
+            db.agents[new_agent_id]["current_load"] = db.agents[new_agent_id].get("current_load", 0) + 1
+            ticket["agent_id"] = new_agent_id
+            ticket["assigned_at"] = to_iso_format(now_utc())
 
     if target_status == "resolved":
         ticket["resolved_at"] = to_iso_format(now_utc())
